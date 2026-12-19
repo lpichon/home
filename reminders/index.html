@@ -377,15 +377,30 @@
     <div id="ansible" class="section-content">
         <div class="grid">
             <div class="card bash-card">
-                <h3>🚀 Ansible (Ad-hoc & Vault)</h3>
+                <h3>🚀 Commandes Ad-Hoc</h3>
                 <ul>
-                    <li><code>ansible all -m shell -a "uptime"</code><span class="desc">Commande ad-hoc</span></li>
-                    <li><code>ansible all -m copy -a "src=f dest=/tmp"</code><span class="desc">Copie de fichier</span></li>
+                    <li><code>ansible all -m ping</code><span class="desc">Vérifier connectivité</span></li>
+                    <li><code>ansible all -a "uptime"</code><span class="desc">Uptime serveurs</span></li>
+                    <li><code>ansible all -m shell -a "df -h"</code><span class="desc">Exécuter commande shell</span></li>
+                    <li><code>ansible all -b -m apt -a "name=nginx state=present"</code><span class="desc">Installer paquet (root)</span></li>
+                    <li><code>ansible all -m service -a "name=nginx state=started"</code><span class="desc">Gérer service</span></li>
+                    <li><code>ansible all -m copy -a "src=/f dest=/tmp"</code><span class="desc">Copier fichier</span></li>
+                    <li><code>ansible all -m user -a "name=devops state=present"</code><span class="desc">Créer utilisateur</span></li>
+                    <li><code>ansible all -m reboot</code><span class="desc">Redémarrer</span></li>
+                </ul>
+            </div>
+
+            <div class="card bash-card">
+                <h3>🛡️ Ansible Vault & Playbooks</h3>
+                <ul>
                     <li><code>ansible-vault create secret.yml</code><span class="desc">Créer un vault</span></li>
-                    <li><code>ansible-vault edit secret.yml</code><span class="desc">Éditer avec mot de passe</span></li>
-                    <li><code>ansible-vault decrypt secret.yml</code><span class="desc">Déchiffrer</span></li>
-                    <li><code>--vault-password-file .pass</code><span class="desc">Via fichier de mot de passe</span></li>
-                    <li><code>-e "@secret.yml"</code><span class="desc">Utiliser un vault en extra-var</span></li>
+                    <li><code>ansible-vault edit secret.yml</code><span class="desc">Éditer (mdp auto)</span></li>
+                    <li><code>--vault-password-file .pass</code><span class="desc">Mdp via fichier</span></li>
+                    <li><code>ansible-playbook site.yml --limit web1</code><span class="desc">Limiter à un host</span></li>
+                    <li><code>ansible-playbook site.yml --check</code><span class="desc">Mode vérification (dry)</span></li>
+                    <li><code>ansible-playbook site.yml --diff</code><span class="desc">Afficher les changements</span></li>
+                    <li><code>--tags "install"</code><span class="desc">Exécuter tags spécifiques</span></li>
+                    <li><code>--skip-tags "start"</code><span class="desc">Ignorer tags spécifiques</span></li>
                 </ul>
             </div>
         </div>
