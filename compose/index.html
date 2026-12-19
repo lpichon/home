@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portainer Compose Generator — vnet</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --ok: #22c55e;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel-2);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    header small {
+      color: var(--muted);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(340px, 1.15fr) minmax(320px, 1fr);
+      gap: 1.25rem;
+      padding: 1.25rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    input, select {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.55rem 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .kv-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      align-items: center;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 0.5rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    button:hover { border-color: var(--accent); }
+
+    button.primary {
+      background: var(--accent);
+      color: #06202c;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover { background: var(--accent-hover); }
+
+    button.danger {
+      color: #fecaca;
+      border-color: #7f1d1d;
+      background: #450a0a;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .mode-switch button.active {
+      background: var(--accent);
+      color: #06202c;
+      border-color: var(--accent);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0.25rem 0 0;
+    }
+
+    .output-sticky {
+      position: sticky;
+      top: 1rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    pre {
+      margin: 0;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      overflow: auto;
+      max-height: 75vh;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      white-space: pre;
+    }
+
+    .status {
+      font-size: 0.82rem;
+      color: var(--ok);
+      align-self: center;
+      min-height: 1.2em;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Générateur Docker Compose — Portainer (<code>vnet</code>)</h1>
+      <small>Statique • Compatible GitHub Pages • DHCP &amp; IP statique</small>
+    </div>
+    <small>Subnet : <code>172.100.0.0/24</code> • Gateway : <code>172.100.0.2</code></small>
+  </header>
+
+  <main class="layout">
+    <section>
+      <div class="card">
+        <h2>1. Service &amp; Stack</h2>
+        <div class="grid-2">
+          <label>
+            Nom du service (Compose)
+            <input id="serviceName" type="text" value="app" required />
+          </label>
+          <label>
+            Nom du conteneur (optionnel)
+            <input id="containerName" type="text" placeholder="ex: mon-app" />
+          </label>
+          <label>
+            Image Docker
+            <input id="image" type="text" value="nginx:alpine" required />
+          </label>
+          <label>
+            Restart policy
+            <select id="restart">
+              <option value="unless-stopped" selected>unless-stopped</option>
+              <option value="always">always</option>
+              <option value="on-failure">on-failure</option>
+              <option value="no">no</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Réseau externe <code>vnet</code> &amp; adressage</h2>
+        <div class="mode-switch" role="group" aria-label="Mode IP">
+          <button type="button" id="btnDhcp" class="active">DHCP (auto)</button>
+          <button type="button" id="btnStatic">IP Statique</button>
+        </div>
+
+        <div id="staticFields" class="hidden">
+          <div class="grid-2">
+            <label>
+              IPv4 Subnet
+              <input id="subnet" type="text" value="172.100.0.0/24" />
+            </label>
+            <label>
+              IPv4 Gateway
+              <input id="gateway" type="text" value="172.100.0.2" />
+            </label>
+            <label>
+              IPv4 du conteneur
+              <input id="ipv4Address" type="text" value="172.100.0.10" />
+            </label>
+            <label>
+              Inclure bloc <code>ipam</code> dans <code>networks</code>
+              <select id="includeIpam">
+                <option value="no" selected>Non (external: true uniquement)</option>
+                <option value="yes">Oui (commenté / indicatif Portainer)</option>
+              </select>
+            </label>
+          </div>
+          <p class="hint">
+            Note : en IP statique, Compose utilise <code>networks.vnet.ipv4_address</code>. Si le réseau <code>vnet</code> existe déjà dans Portainer avec le subnet <code>172.100.0.0/24</code> et la gateway <code>172.100.0.2</code>, gardez <code>external: true</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Ports</h2>
+        <div id="portsList"></div>
+        <button type="button" id="addPort">+ Ajouter un port</button>
+      </div>
+
+      <div class="card">
+        <h2>4. Volumes</h2>
+        <div id="volumesList"></div>
+        <button type="button" id="addVolume">+ Ajouter un volume</button>
+      </div>
+
+      <div class="card">
+        <h2>5. Variables d'environnement</h2>
+        <div id="envList"></div>
+        <button type="button" id="addEnv">+ Ajouter une variable</button>
+      </div>
+    </section>
+
+    <section class="output-sticky">
+      <div class="card">
+        <h2>docker-compose.yml généré</h2>
+        <div class="actions">
+          <button type="button" class="primary" id="copyBtn">Copier</button>
+          <button type="button" id="downloadBtn">Télécharger .yml</button>
+          <span class="status" id="statusMsg"></span>
+        </div>
+        <pre id="yamlOutput"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const state = {
+      ipMode: "dhcp", // "dhcp" | "static"
+      ports: [{ left: "8080", right: "80" }],
+      volumes: [{ left: "/opt/data", right: "/data" }],
+      envs: [{ left: "TZ", right: "Europe/Paris" }]
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function sanitizeName(val, fallback) {
+      const clean = (val || "").trim().replace(/[^a-zA-Z0-9_.-]/g, "-");
+      return clean || fallback;
+    }
+
+    function quoteYaml(val) {
+      const s = String(val ?? "");
+      if (/^[a-zA-Z0-9_./:-]+$/.test(s) && !/^(true|false|yes|no|null)$/i.test(s)) {
+        return s;
+      }
+      return `"${s.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+    }
+
+    function renderKvList(containerId, items, placeholders, onChange) {
+      const container = $(containerId);
+      container.innerHTML = "";
+      items.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "kv-row";
+
+        const inLeft = document.createElement("input");
+        inLeft.type = "text";
+        inLeft.value = item.left;
+        inLeft.placeholder = placeholders[0];
+        inLeft.addEventListener("input", (e) => {
+          item.left = e.target.value;
+          onChange();
+        });
+
+        const inRight = document.createElement("input");
+        inRight.type = "text";
+        inRight.value = item.right;
+        inRight.placeholder = placeholders[1];
+        inRight.addEventListener("input", (e) => {
+          item.right = e.target.value;
+          onChange();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger";
+        delBtn.textContent = "×";
+        delBtn.title = "Supprimer";
+        delBtn.addEventListener("click", () => {
+          items.splice(idx, 1);
+          renderAll();
+        });
+
+        row.append(inLeft, inRight, delBtn);
+        container.appendChild(row);
+      });
+    }
+
+    function generateYaml() {
+      const service = sanitizeName($("serviceName").value, "app");
+      const containerName = $("containerName").value.trim();
+      const image = ($("image").value || "nginx:alpine").trim();
+      const restart = $("restart").value;
+
+      const lines = [
+        "services:",
+        `  ${service}:`
+      ];
+
+      if (containerName) {
+        lines.push(`    container_name: ${quoteYaml(containerName)}`);
+      }
+      lines.push(`    image: ${quoteYaml(image)}`);
+      lines.push(`    restart: ${restart}`);
+
+      const validPorts = state.ports.filter((p) => p.left.trim() && p.right.trim());
+      if (validPorts.length) {
+        lines.push("    ports:");
+        validPorts.forEach((p) => {
+          lines.push(`      - ${quoteYaml(`${p.left.trim()}:${p.right.trim()}`)}`);
+        });
+      }
+
+      const validVolumes = state.volumes.filter((v) => v.left.trim() && v.right.trim());
+      if (validVolumes.length) {
+        lines.push("    volumes:");
+        validVolumes.forEach((v) => {
+          lines.push(`      - ${quoteYaml(`${v.left.trim()}:${v.right.trim()}`)}`);
+        });
+      }
+
+      const validEnvs = state.envs.filter((e) => e.left.trim());
+      if (validEnvs.length) {
+        lines.push("    environment:");
+        validEnvs.forEach((e) => {
+          lines.push(`      ${e.left.trim()}: ${quoteYaml(e.right.trim())}`);
+        });
+      }
+
+      lines.push("    networks:");
+      if (state.ipMode === "static") {
+        const ip = ($("ipv4Address").value || "172.100.0.10").trim();
+        lines.push("      vnet:");
+        lines.push(`        ipv4_address: ${ip}`);
+      } else {
+        lines.push("      - vnet");
+      }
+
+      lines.push("");
+      lines.push("networks:");
+      lines.push("  vnet:");
+      lines.push("    external: true");
+
+      if (state.ipMode === "static" && $("includeIpam").value === "yes") {
+        const subnet = ($("subnet").value || "172.100.0.0/24").trim();
+        const gateway = ($("gateway").value || "172.100.0.2").trim();
+        lines.push(`    # Référence IPAM attendue : subnet=${subnet}, gateway=${gateway}`);
+      }
+
+      return lines.join("\n") + "\n";
+    }
+
+    function updateOutput() {
+      $("yamlOutput").textContent = generateYaml();
+    }
+
+    function setIpMode(mode) {
+      state.ipMode = mode;
+      $("btnDhcp").classList.toggle("active", mode === "dhcp");
+      $("btnStatic").classList.toggle("active", mode === "static");
+      $("staticFields").classList.toggle("hidden", mode !== "static");
+      updateOutput();
+    }
+
+    function renderAll() {
+      renderKvList("portsList", state.ports, ["Hôte (ex: 8080)", "Conteneur (ex: 80)"], updateOutput);
+      renderKvList("volumesList", state.volumes, ["Hôte (ex: /opt/data)", "Conteneur (ex: /data)"], updateOutput);
+      renderKvList("envList", state.envs, ["Clé (ex: TZ)", "Valeur (ex: Europe/Paris)"], updateOutput);
+      updateOutput();
+    }
+
+    $("btnDhcp").addEventListener("click", () => setIpMode("dhcp"));
+    $("btnStatic").addEventListener("click", () => setIpMode("static"));
+
+    $("addPort").addEventListener("click", () => {
+      state.ports.push({ left: "", right: "" });
+      renderAll();
+    });
+    $("addVolume").addEventListener("click", () => {
+      state.volumes.push({ left: "", right: "" });
+      renderAll();
+    });
+    $("addEnv").addEventListener("click", () => {
+      state.envs.push({ left: "", right: "" });
+      renderAll();
+    });
+
+    ["serviceName", "containerName", "image", "restart", "subnet", "gateway", "ipv4Address", "includeIpam"]
+      .forEach((id) => $(id).addEventListener("input", updateOutput));
+
+    $("copyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(generateYaml());
+        $("statusMsg").textContent = "Copié dans le presse-papiers.";
+      } catch {
+        $("statusMsg").textContent = "Copie impossible (sélectionnez manuellement).";
+      }
+      setTimeout(() => ($("statusMsg").textContent = ""), 2500);
+    });
+
+    $("downloadBtn").addEventListener("click", () => {
+      const blob = new Blob([generateYaml()], { type: "text/yaml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "docker-compose.yml";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderAll();
+  </script>
+      <script src="/home/js/auth_session.js"></script>
+
+</body>
+</html>
