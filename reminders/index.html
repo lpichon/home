@@ -248,12 +248,12 @@
             </div>
 
             <div class="card linux-card">
-                <h3>⚡ Find + Exec & Xargs</h3>
+                <h3>⚡ Find (Avancé & Interaction)</h3>
                 <ul>
-                    <li><code>find . -name "*.log" -exec rm {} \;</code><span class="desc">Supprimer via find</span></li>
-                    <li><code>find . -type f -exec chmod 644 {} +</code><span class="desc">Changer droits en masse</span></li>
-                    <li><code>cat list.txt | xargs -I {} cp {} /dest</code><span class="desc">Copier une liste</span></li>
-                    <li><code>find . -name "*.txt" | xargs grep "mot"</code><span class="desc">Recherche combinée</span></li>
+                    <li><code>find . -mindepth 1 -maxdepth 2 -type d</code><span class="desc">Profondeur limitée</span></li>
+                    <li><code>find . -size +10M -size -50M</code><span class="desc">Taille (entre 10 et 50Mo)</span></li>
+                    <li><code>find . -mtime -7</code><span class="desc">Modifié dans les 7 derniers jours</span></li>
+                    <li><code>find . -name "*.tmp" -ok rm {} \;</code><span class="desc">Suppression interactive</span></li>
                 </ul>
             </div>
         </div>
