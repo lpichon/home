@@ -172,6 +172,7 @@
             <button class="tab-btn active" data-target="linux" onclick="switchTab('linux')">Linux Cheat Sheet</button>
             <button class="tab-btn" data-target="bash" onclick="switchTab('bash')">Bash Scripting</button>
             <button class="tab-btn" data-target="python" onclick="switchTab('python')">Python 3</button>
+            <button class="tab-btn" data-target="ansible" onclick="switchTab('ansible')">Ansible</button>
         </div>
     </header>
 
@@ -367,6 +368,24 @@
                     <li><code>python3 -m http.server 8080</code><span class="desc">Serveur sur le port 8080</span></li>
                     <li><code>python3 -m http.server 80 --bind IP</code><span class="desc">Serveur sur IP et port</span></li>
                     <li><code>python3 -m http.server 8080 -d /path</code><span class="desc">Serveur avec chemin cible</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 4 : ANSIBLE -->
+    <div id="ansible" class="section-content">
+        <div class="grid">
+            <div class="card bash-card">
+                <h3>🚀 Ansible (Ad-hoc & Vault)</h3>
+                <ul>
+                    <li><code>ansible all -m shell -a "uptime"</code><span class="desc">Commande ad-hoc</span></li>
+                    <li><code>ansible all -m copy -a "src=f dest=/tmp"</code><span class="desc">Copie de fichier</span></li>
+                    <li><code>ansible-vault create secret.yml</code><span class="desc">Créer un vault</span></li>
+                    <li><code>ansible-vault edit secret.yml</code><span class="desc">Éditer avec mot de passe</span></li>
+                    <li><code>ansible-vault decrypt secret.yml</code><span class="desc">Déchiffrer</span></li>
+                    <li><code>--vault-password-file .pass</code><span class="desc">Via fichier de mot de passe</span></li>
+                    <li><code>-e "@secret.yml"</code><span class="desc">Utiliser un vault en extra-var</span></li>
                 </ul>
             </div>
         </div>
