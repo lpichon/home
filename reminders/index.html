@@ -250,6 +250,10 @@
             <div class="card linux-card">
                 <h3>⚡ Find (Avancé & Interaction)</h3>
                 <ul>
+                    <li><code>find . -name "*.log" -delete</code><span class="desc">Suppression directe</span></li>
+                    <li><code>find . -d -type d -empty -rmdir</code><span class="desc">Supprimer dossiers vides</span></li>
+                    <li><code>find . -name "*.sh" -exec bash {} \;</code><span class="desc">Exécuter scripts trouvés</span></li>
+                    <li><code>find . -regex ".*\.\(jpg\|png\)"</code><span class="desc">Recherche avec Regex</span></li>
                     <li><code>find . -mindepth 1 -maxdepth 2 -type d</code><span class="desc">Profondeur limitée</span></li>
                     <li><code>find . -size +10M -size -50M</code><span class="desc">Taille (entre 10 et 50Mo)</span></li>
                     <li><code>find . -mtime -7</code><span class="desc">Modifié dans les 7 derniers jours</span></li>
