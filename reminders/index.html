@@ -81,6 +81,24 @@
             border-color: var(--accent-bash);
         }
 
+        .tab-btn.active[data-target="rsync"] {
+            background-color: var(--accent-bash);
+            color: #0f172a;
+            border-color: var(--accent-bash);
+        }
+
+        .tab-btn.active[data-target="nmap"] {
+            background-color: var(--accent-bash);
+            color: #0f172a;
+            border-color: var(--accent-bash);
+        }
+
+        .tab-btn.active[data-target="ffmpeg"] {
+            background-color: var(--accent-bash);
+            color: #0f172a;
+            border-color: var(--accent-bash);
+        }
+
         .tab-btn.active[data-target="python"] {
             background-color: var(--accent-python);
             color: #0f172a;
@@ -172,6 +190,9 @@
             <button class="tab-btn active" data-target="linux" onclick="switchTab('linux')">Linux Cheat Sheet</button>
             <button class="tab-btn" data-target="bash" onclick="switchTab('bash')">Bash Scripting</button>
             <button class="tab-btn" data-target="python" onclick="switchTab('python')">Python 3</button>
+            <button class="tab-btn" data-target="rsync" onclick="switchTab('rsync')">Rsync</button>
+            <button class="tab-btn" data-target="nmap" onclick="switchTab('nmap')">Nmap</button>
+            <button class="tab-btn" data-target="ffmpeg" onclick="switchTab('ffmpeg')">FFmpeg</button>
             <button class="tab-btn" data-target="ansible" onclick="switchTab('ansible')">Ansible</button>
         </div>
     </header>
@@ -259,6 +280,8 @@
                     <li><code>find . -size +10M -size -50M</code><span class="desc">Taille (entre 10 et 50Mo)</span></li>
                     <li><code>find . -mtime -7</code><span class="desc">Modifié dans les 7 derniers jours</span></li>
                     <li><code>find . -name "*.tmp" -ok rm {} \;</code><span class="desc">Suppression interactive</span></li>
+                    <li><code>find $i -mindepth 1 -depth -type d -exec /bin/rmdir --ignore-fail-on-non-empty "{}" \;</code><span class="desc">Supprimer dossiers vides (profond)</span></li>
+                    <li><code>find . -name "*.txt" -exec /opt/test.sh {} $2 $3 \;</code><span class="desc">Exécuter script sur fichiers trouvés</span></li>
                 </ul>
             </div>
         </div>
@@ -368,6 +391,60 @@
                     <li><code>python3 -m http.server 8080</code><span class="desc">Serveur sur le port 8080</span></li>
                     <li><code>python3 -m http.server 80 --bind IP</code><span class="desc">Serveur sur IP et port</span></li>
                     <li><code>python3 -m http.server 8080 -d /path</code><span class="desc">Serveur avec chemin cible</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 5 : RSYNC -->
+    <div id="rsync" class="section-content">
+        <div class="grid">
+            <div class="card bash-card">
+                <h3>🔄 Rsync</h3>
+                <ul>
+                    <li><code>rsync -avz src/ dest/</code><span class="desc">Archive, verbose, compress</span></li>
+                    <li><code>rsync -avz --delete src/ dest/</code><span class="desc">Synchronisation miroir (supprime destination)</span></li>
+                    <li><code>rsync -avzP src/ dest/</code><span class="desc">Avec barre de progression</span></li>
+                    <li><code>rsync -avz -e ssh user@host:/path /local</code><span class="desc">Via SSH (téléchargement)</span></li>
+                    <li><code>rsync -avz /local user@host:/path</code><span class="desc">Via SSH (envoi)</span></li>
+                    <li><code>rsync -avz --exclude 'node_modules' src/ dest/</code><span class="desc">Exclure dossier</span></li>
+                    <li><code>rsync -avz --dry-run src/ dest/</code><span class="desc">Simulation (test)</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 6 : NMAP -->
+    <div id="nmap" class="section-content">
+        <div class="grid">
+            <div class="card linux-card">
+                <h3>🔍 Nmap</h3>
+                <ul>
+                    <li><code>nmap 192.168.1.1</code><span class="desc">Scan rapide</span></li>
+                    <li><code>nmap -p 1-65535 192.168.1.1</code><span class="desc">Tous les ports</span></li>
+                    <li><code>nmap -sV 192.168.1.1</code><span class="desc">Détection version services</span></li>
+                    <li><code>nmap -A 192.168.1.1</code><span class="desc">Scan complet (OS, version, script)</span></li>
+                    <li><code>nmap -sn 192.168.1.0/24</code><span class="desc">Scan réseau (ping)</span></li>
+                    <li><code>nmap -sS 192.168.1.1</code><span class="desc">Scan SYN (furtif)</span></li>
+                    <li><code>nmap -iL liste.txt</code><span class="desc">Scan depuis liste</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 7 : FFMPEG -->
+    <div id="ffmpeg" class="section-content">
+        <div class="grid">
+            <div class="card linux-card">
+                <h3>🎬 FFmpeg</h3>
+                <ul>
+                    <li><code>ffmpeg -i input.mp4 output.avi</code><span class="desc">Conversion format</span></li>
+                    <li><code>ffmpeg -i in.mp4 -vn out.mp3</code><span class="desc">Extraire audio</span></li>
+                    <li><code>ffmpeg -i in.mp4 -ss 00:00:10 -t 5 -c copy out.mp4</code><span class="desc">Couper clip (sans re-encodage)</span></li>
+                    <li><code>ffmpeg -i in.mp4 -s 1280x720 -c:a copy out.mp4</code><span class="desc">Redimensionner</span></li>
+                    <li><code>ffmpeg -i in.mp4 -vcodec libx265 -crf 28 out.mp4</code><span class="desc">Compression H.265</span></li>
+                    <li><code>ffmpeg -r 30 -i img_%03d.png out.mp4</code><span class="desc">Créer vidéo depuis images</span></li>
+                    <li><code>ffmpeg -i in.mp4 -vf "transpose=1" out.mp4</code><span class="desc">Rotation vidéo</span></li>
                 </ul>
             </div>
         </div>
