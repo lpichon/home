@@ -409,6 +409,7 @@
                     <li><code>rsync -avz /local user@host:/path</code><span class="desc">Via SSH (envoi)</span></li>
                     <li><code>rsync -avz --exclude 'node_modules' src/ dest/</code><span class="desc">Exclure dossier</span></li>
                     <li><code>rsync -avz --dry-run src/ dest/</code><span class="desc">Simulation (test)</span></li>
+                    <li><code>rsync -vaP --quiet --remove-source-files --include "*.$i.*.log" --exclude "**" $log_path/tmp/ $mv_path</code><span class="desc">Sync log spécifique + suppression</span></li>
                 </ul>
             </div>
         </div>
