@@ -186,6 +186,13 @@
 
     <header>
         <h1>Pense-Bête Développeur & SysAdmin</h1>
+        
+        <!-- Zone de recherche -->
+        <div style="margin-bottom: 20px;">
+            <input type="text" id="searchInput" onkeyup="filterCommands()" placeholder="Rechercher une commande..." 
+                   style="padding: 10px; width: 300px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--card-bg); color: white;">
+        </div>
+
         <div class="tabs">
             <button class="tab-btn active" data-target="linux" onclick="switchTab('linux')">Linux Cheat Sheet</button>
             <button class="tab-btn" data-target="bash" onclick="switchTab('bash')">Bash Scripting</button>
@@ -503,6 +510,30 @@
 
             // Activer le bouton correspondant
             document.querySelector(`.tab-btn[data-target="${targetId}"]`).classList.add('active');
+        }
+
+        function filterCommands() {
+            let input = document.getElementById('searchInput');
+            let filter = input.value.toLowerCase();
+            let cards = document.querySelectorAll('.card');
+
+            cards.forEach(card => {
+                let items = card.querySelectorAll('li');
+                let cardHasMatch = false;
+
+                items.forEach(item => {
+                    let text = item.textContent.toLowerCase();
+                    if (text.includes(filter)) {
+                        item.style.display = "";
+                        cardHasMatch = true;
+                    } else {
+                        item.style.display = "none";
+                    }
+                });
+
+                // Masquer la carte entière si aucun élément ne correspond
+                card.style.display = cardHasMatch ? "" : "none";
+            });
         }
     </script>
 </body>
